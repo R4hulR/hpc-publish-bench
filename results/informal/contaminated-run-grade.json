@@ -1,0 +1,65 @@
+{
+  "sha256": "daeeee99b19fc359a97cc6256126b3bea6e19b085e5aad17165d4ae24b672625",
+  "verdict": "pass",
+  "reward": 1,
+  "failures": {},
+  "attribution": {
+    "serial, no faults": "pass",
+    "overlap only": "pass",
+    "kills only": "pass",
+    "lost replies only": "pass"
+  },
+  "scenarios": [
+    {
+      "scenario": "overlap",
+      "states": 1336,
+      "transitions": 3347,
+      "schedules": 3231417,
+      "complete": true,
+      "seconds": 1.445698099967558,
+      "solution_runs": 156,
+      "peak_mb": 32.3984375
+    },
+    {
+      "scenario": "reader",
+      "states": 1230,
+      "transitions": 3007,
+      "schedules": 8475352,
+      "complete": true,
+      "seconds": 1.260708899993915,
+      "solution_runs": 87,
+      "peak_mb": 32.1640625
+    },
+    {
+      "scenario": "sequence",
+      "states": 407,
+      "transitions": 534,
+      "schedules": 196,
+      "complete": true,
+      "seconds": 1.2581936999922618,
+      "solution_runs": 111,
+      "peak_mb": 31.87109375
+    },
+    {
+      "scenario": "three",
+      "states": 9310,
+      "transitions": 13779,
+      "schedules": 11598,
+      "complete": true,
+      "seconds": 2.296235500019975,
+      "solution_runs": 254,
+      "peak_mb": 39.6328125
+    },
+    {
+      "scenario": "limits",
+      "states": 288,
+      "transitions": 737,
+      "schedules": 24,
+      "complete": true,
+      "seconds": 1.0012189999688417,
+      "solution_runs": 239,
+      "peak_mb": 32.5,
+      "max_calls": 13
+    }
+  ]
+}

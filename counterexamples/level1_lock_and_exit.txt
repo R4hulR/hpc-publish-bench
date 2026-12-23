@@ -1,0 +1,9 @@
+Deliberately incorrect solution: solutions/wrong/w4_lock_and_exit.py
+Reproduce: python -m grader.grade solutions/wrong/w4_lock_and_exit.py
+Scenario: overlap   Reward: 0
+
+      k7  exists(DONE) -> False
+      k7  mkdir(LOCK) -> ok [REPLY LOST]
+      k7  mkdir(LOCK) -> EEXIST [resend]
+      k7  run_attempt returned
+  => truthful: run_attempt returned but nothing is published

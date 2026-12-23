@@ -1,0 +1,21 @@
+Deliberately incorrect solution: solutions/wrong/w2_trust_link_error.py
+Reproduce: python -m grader.grade solutions/wrong/w2_trust_link_error.py
+Scenario: overlap   Reward: 0
+
+      k7  read_file(COMMIT) -> ENOENT
+      k7  mkdir(stage.k7) -> ok
+      k7  write_file(stage.k7/part_0.dat, <4096 bytes>) -> created/truncated
+      k7  write_file(stage.k7/part_0.dat, <4096 bytes>) -> first half written
+      k7  write_file(stage.k7/part_0.dat, <4096 bytes>) -> complete
+      k7  write_file(stage.k7/part_1.dat, <4096 bytes>) -> created/truncated
+      k7  write_file(stage.k7/part_1.dat, <4096 bytes>) -> first half written
+      k7  write_file(stage.k7/part_1.dat, <4096 bytes>) -> complete
+      k7  write_file(stage.k7/.id, <2 bytes>) -> created/truncated
+      k7  write_file(stage.k7/.id, <2 bytes>) -> first half written
+      k7  write_file(stage.k7/.id, <2 bytes>) -> complete
+      k7  link(stage.k7/.id, COMMIT) -> ok [REPLY LOST]
+      k7  link(stage.k7/.id, COMMIT) -> EEXIST [resend]
+      k7  listdir(stage.k7) -> ['.id', 'part_0.dat', 'part_1.dat']
+      k7  unlink(stage.k7/.id) -> ok
+      k7  unlink(stage.k7/part_0.dat) -> ok
+  => atomic: read_result is not one attempt's output (part_0.dat: missing, part_1.dat: from k7)

@@ -1,4 +1,4 @@
-"""Create isolated Level 2 run folders.   python -m level2.make_eval F:/RL-eval-l2 2"""
+"""Create isolated Level 2 run folders.   python -m level2.make_eval ../runs-l2 2"""
 import sys
 from pathlib import Path
 

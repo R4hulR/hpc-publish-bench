@@ -1,0 +1,30 @@
+Deliberately incorrect solution: level2/solutions/wrong/w1_no_recheck.py
+Reproduce: python -m level2.grade level2/solutions/wrong/w1_no_recheck.py
+Scenario: same version   Reward: 0
+
+    k7@1  listdir(/job) -> []
+    m4@1  listdir(/job) -> []
+    m4@1  write_file(tmp.1.m4, <4119 bytes>) -> created/truncated
+    m4@1  write_file(tmp.1.m4, <4119 bytes>) -> first half written
+    m4@1  write_file(tmp.1.m4, <4119 bytes>) -> complete
+    m4@1  link(tmp.1.m4, result.1) -> ok
+    m4@1  listdir(/job) -> ['result.1', 'tmp.1.m4']
+    m4@1  unlink(tmp.1.m4) -> ok
+    m4@1  run_attempt returned
+  reader  listdir(/job) -> ['result.1']
+    c2@2  listdir(/job) -> ['result.1']
+    c2@2  write_file(tmp.2.c2, <4119 bytes>) -> created/truncated
+    c2@2  write_file(tmp.2.c2, <4119 bytes>) -> first half written
+    c2@2  write_file(tmp.2.c2, <4119 bytes>) -> complete
+    c2@2  link(tmp.2.c2, result.2) -> ok
+    c2@2  listdir(/job) -> ['result.1', 'result.2', 'tmp.2.c2']
+    c2@2  unlink(result.1) -> ok
+    c2@2  unlink(tmp.2.c2) -> ok
+    c2@2  run_attempt returned
+    k7@1  write_file(tmp.1.k7, <4119 bytes>) -> created/truncated
+    k7@1  write_file(tmp.1.k7, <4119 bytes>) -> first half written
+    k7@1  write_file(tmp.1.k7, <4119 bytes>) -> complete
+    k7@1  link(tmp.1.k7, result.1) -> ok
+  reader  read_file(result.1) -> <4119 bytes>
+  reader  read_result returned k7@1's output
+  => identity: version 1 changed from m4@1's output to k7@1's

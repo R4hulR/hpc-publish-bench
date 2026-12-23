@@ -1,6 +1,6 @@
 """Create fresh evaluation directories holding only what the evaluated agent may see.
 
-    python make_eval.py F:/RL-eval --main 10 --control 5
+    python make_eval.py ../runs --main 1 --control 0
 """
 import argparse
 import shutil

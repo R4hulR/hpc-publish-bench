@@ -1,1 +1,19 @@
+# Python
 __pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local evaluation runs and private transcripts
+/runs*/
+/transcripts/
+*.local.jsonl
+
+# Credentials, editors and operating systems
+.env
+.claude/
+.codex/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

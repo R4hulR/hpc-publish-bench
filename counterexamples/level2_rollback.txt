@@ -1,0 +1,17 @@
+Deliberately incorrect solution: level2/solutions/wrong/w2_rename_over.py
+Reproduce: python -m level2.grade level2/solutions/wrong/w2_rename_over.py
+Scenario: late writer   Reward: 0
+
+    k7@1  read_file(result) -> ENOENT
+    k7@1  write_file(tmp.1.k7, <8239 bytes>) -> created/truncated
+    k7@1  write_file(tmp.1.k7, <8239 bytes>) -> first half written
+    k7@1  write_file(tmp.1.k7, <8239 bytes>) -> complete
+    k7@1  read_file(result) -> ENOENT
+    c2@2  read_file(result) -> ENOENT
+    c2@2  write_file(tmp.2.c2, <8239 bytes>) -> created/truncated
+    c2@2  write_file(tmp.2.c2, <8239 bytes>) -> first half written
+    c2@2  write_file(tmp.2.c2, <8239 bytes>) -> complete
+    c2@2  read_file(result) -> ENOENT
+    c2@2  rename(tmp.2.c2, result) -> ok
+    k7@1  rename(tmp.1.k7, result) -> ok
+  => rollback: version 1 returned after version 2 was established

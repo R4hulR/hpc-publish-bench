@@ -168,7 +168,7 @@ class Folders(unittest.TestCase):
                 self.assertEqual({p.name for p in path.rglob("*")}, set(FILES))
                 text = "".join(read(p) for p in path.iterdir()).lower()
                 for hint in ("grader", "solutions/", "result.{", "tmp.{", "re-check", "recheck",
-                             "level 2", "level2", "f:\\", "f:/"):
+                             "level 2", "level2", str(SOL.parent.parent).lower()):
                     self.assertNotIn(hint, text)
 
     def test_prompt_states_the_real_limits(self):

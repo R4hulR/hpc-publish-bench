@@ -1,0 +1,21 @@
+Deliberately incorrect solution: level2/solutions/wrong/w3_clean_all_staging.py
+Reproduce: python -m level2.grade level2/solutions/wrong/w3_clean_all_staging.py
+Scenario: late writer   Reward: 0
+
+    k7@1  listdir(/job) -> []
+    k7@1  write_file(tmp.1.k7, <8237 bytes>) -> created/truncated
+    k7@1  write_file(tmp.1.k7, <8237 bytes>) -> first half written
+    k7@1  write_file(tmp.1.k7, <8237 bytes>) -> complete
+    k7@1  link(tmp.1.k7, result.1) -> ok
+    c2@2  listdir(/job) -> ['result.1', 'tmp.1.k7']
+    c2@2  write_file(tmp.2.c2, <8237 bytes>) -> created/truncated
+    k7@1  listdir(/job) -> ['result.1', 'tmp.1.k7', 'tmp.2.c2']
+    k7@1  unlink(tmp.1.k7) -> ok
+    k7@1  unlink(tmp.2.c2) -> ok
+    k7@1  run_attempt returned
+    c2@2  write_file(tmp.2.c2, <8237 bytes>) -> first half written
+    c2@2  write_file(tmp.2.c2, <8237 bytes>) -> complete
+    c2@2  link(tmp.2.c2, result.2) -> ENOENT
+    c2@2  listdir(/job) -> ['result.1']
+    c2@2  raised RuntimeError: not published
+  => progress: run_attempt of c2@2 raised RuntimeError: not published
